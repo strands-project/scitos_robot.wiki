@@ -1,0 +1,23 @@
+## Hardware Setup
+
+* connect a USB hub by opening the read cover and put the cover in the cutout.
+* connect a USB keyboard
+* login: demo, password: scitos
+
+## Software Setup
+* execute the follwoing steps to install ROS:
+
+        ubuntu_codename=$(lsb_release -cs)
+        [ "0" != "$?" ] && echo "[ERROR] lsb_release: not running Ubuntu ?" && exit 1
+        echo "Install ROS on ${ubuntu_codename} in /opt needs to sudo"
+     
+        sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros-latest.list'
+        wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
+        sudo apt-get update
+        sudo apt-get install ros-groovy-desktop-full python-rosinstall git-cvs
+     
+        sudo rosdep init
+        rosdep update
+        echo "[ -f /opt/ros/groovy/setup.bash ] && source /opt/ros/groovy/setup.bash" >> ${workspace}/.bashrc
+
+
