@@ -3,6 +3,8 @@
 * connect a USB hub by opening the read cover and put the cover in the cutout.
 * connect a USB keyboard
 * login: demo, password: scitos
+* read the [official documentation](https://github.com/strands-project/scitos/tree/master/doc)
+
 
 ## Software Setup
 * execute the follwoing steps to install ROS:
@@ -19,5 +21,4 @@
         sudo rosdep init
         rosdep update
         echo "[ -f /opt/ros/groovy/setup.bash ] && source /opt/ros/groovy/setup.bash" >> ${workspace}/.bashrc
-
 
