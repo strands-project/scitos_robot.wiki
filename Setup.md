@@ -22,3 +22,12 @@
         rosdep update
         echo "[ -f /opt/ros/groovy/setup.bash ] && source /opt/ros/groovy/setup.bash" >> ${workspace}/.bashrc
 
+### ROS Drivers
+Early ROS drivers available: https://github.com/cburbridge/scitos_mira
+Check out repositry on the robot, ```catkin_make``` in scitos_mira, then
+
+ ```source scitos_mira/devel/setup.bash``` 
+```rosrun scitos_driver scitos_node -c scitos_mira/scitos_driver/resources/SCITOSDriver.xml```
+
+
+
