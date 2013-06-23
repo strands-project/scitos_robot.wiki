@@ -24,10 +24,13 @@
 
 ### ROS Drivers
 Early ROS drivers available: https://github.com/cburbridge/scitos_mira
-Check out repositry on the robot, ```catkin_make``` in scitos_mira, then
+Check out repository on the robot, catkin_make in scitos_mira, then
+```
+source scitos_mira/devel/setup.bash
+rosrun scitos_driver scitos_node -c scitos_mira/scitos_driver/resources/SCITOSDriver.xml
+```
 
- ```source scitos_mira/devel/setup.bash``` 
-```rosrun scitos_driver scitos_node -c scitos_mira/scitos_driver/resources/SCITOSDriver.xml```
+Odometry is published /odom, /cmd_vel drives robot. The code is ready to extend if no official MetrLabs nodes are provided.
 
 
 
