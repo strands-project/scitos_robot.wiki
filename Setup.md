@@ -33,4 +33,15 @@ rosrun scitos_driver scitos_node -c scitos_mira/scitos_driver/resources/SCITOSDr
 Odometry is published /odom, /cmd_vel drives robot. The code is ready to extend if no official MetrLabs nodes are provided.
 
 
+### Asus Xtion setup
 
+1) First install the ros openni camera wrapper:
+```
+sudo apt-get install ros-groovy-openni-camera
+sudo apt-gei install ros-groovy-openni-launch
+```
+
+2) Edit the file /etc/openni/GlobalDefaults.ini and uncomment the line UsbInterface=2
+
+3) Plug in the device and test that it works by following the instructions in:
+http://www.ros.org/wiki/openni_launch
