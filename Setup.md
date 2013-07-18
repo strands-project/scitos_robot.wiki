@@ -1,4 +1,3 @@
-
 ## Solving USB issues
 
 * the ASUS Xtion version with USB id `1s27:0601` will not be recongised out of the box. Check out [here](https://github.com/strands-project/vision#troubleshooting) or [here](http://answers.ros.org/question/61211/problem-with-xtion-pro-live-and-openni_camera/) for the correct solution.
@@ -12,7 +11,7 @@ Here's what we did on Linda@UOL:
 1. in the running (32bit) system, save the list of the currently installed debian packages (you don't want to manually install everything again!), run `dpkg --get-selections > installed.txt` and keep that file `installed.txt` somewhere safe (i.e. *not* on the robot)
 1. plug in a USB boot device with Ubuntu 12.04LTS 64bit
 1. reboot the machine, enter the BIOS by pressing F2 when prompted
-1. in the BIOS change the boot order to boot from USB Flash (this is a good moment to also deactivate USB 3.0 in the BIOS, see [USB issues](#solving-usb-issues)
+1. in the BIOS change the boot order to boot from USB Flash (this is a good moment to also deactivate USB 3.0 in the BIOS, see [[Setup#solving-usb-issues]]
  
 
 ***
