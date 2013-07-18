@@ -2,7 +2,7 @@
 
 * the ASUS Xtion version with USB id `1s27:0601` will not be recongised out of the box. Check out [here](https://github.com/strands-project/vision#troubleshooting) or [here](http://answers.ros.org/question/61211/problem-with-xtion-pro-live-and-openni_camera/) for the correct solution.
 * In the setup deployed by MetraLabs, the ASUS Xtion is connected to the same USB bus as the CAN bus, it seems. That caused bandwidth problems (at least for Linda@UOL). The solution was two-fold
-  * reinstall with 64bit version (see [[#64bit]])
+  * reinstall with 64bit version (see [[Setup#installing-64bit]])
   * plug the ASUS into a USB 3.0 socket (blue one), but first disable USB 3.0 support in BIOS. By this, that port is a USB 2.0 port but on its own bus, making both Kinect and CAN bus co-exist peacefully.
 
 ## installing 64bit
@@ -12,7 +12,22 @@ Here's what we did on Linda@UOL:
 1. plug in a USB boot device with Ubuntu 12.04LTS 64bit
 1. reboot the machine, enter the BIOS by pressing F2 when prompted
 1. in the BIOS change the boot order to boot from USB Flash (this is a good moment to also deactivate USB 3.0 in the BIOS, see [[Setup#solving-usb-issues]]
- 
+1. Boot from USB device and choose "try ubuntu"
+1. Run `sudo gparted` in a terminal
+1. repartition your disk, we recommend to keep all old system partitions, but simply shrink `sda3` by about 20Gb to make room for a another new partition `sda4` for the 64bit system. 
+1. after repartitioning, click "Install" on the desktop
+1. choose "something else" when it comes to the question about the hard drive space allocation
+1. We recommend the following settings
+   * sda1: that's your old 32bit system. Choose ext4 as fs type and `/opt/oldsystem` as mount point. Do not format!
+   * sda2: is the swap partition. No need to do anything
+   * sda3: that's the `/localhome` partition in your old system. Make it also your new home to keep all the user data.  Choose ext4 as fs type and `/localhome` as mount point. Do not format!
+   * sda4: your new system partition. Format as ext4 and choose `/` as mountpoint
+1. create whatever user you like, the will be overwritten later on anyway.
+1. install, and after reboot login, as the new user.
+1. you should see `/opt/oldsystem`, 
+    1.**be careful with this step! Check what you are doing!** copy the old user authentication, e.g. `sudo cp -a  /opt/oldsystem/etc/passwd /opt/oldsystem/etc/group /opt/oldsystem/etc/shadow /etc`
+
+
 
 ***
 
