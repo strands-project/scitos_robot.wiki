@@ -1,4 +1,27 @@
-## Hardware Setup
+
+## Solving USB issues
+
+* the ASUS Xtion version with USB id `1s27:0601` will not be recongised out of the box. Check out [here](https://github.com/strands-project/vision#troubleshooting) or [here](http://answers.ros.org/question/61211/problem-with-xtion-pro-live-and-openni_camera/) for the correct solution.
+* In the setup deployed by MetraLabs, the ASUS Xtion is connected to the same USB bus as the CAN bus, it seems. That caused bandwidth problems (at least for Linda@UOL). The solution was two-fold
+  * reinstall with 64bit version (see [[#64bit]])
+  * plug the ASUS into a USB 3.0 socket (blue one), but first disable USB 3.0 support in BIOS. By this, that port is a USB 2.0 port but on its own bus, making both Kinect and CAN bus co-exist peacefully.
+
+## installing 64bit
+Here's what we did on Linda@UOL:
+
+1. in the running (32bit) system, save the list of the currently installed debian packages (you don't want to manually install everything again!), run `dpkg --get-selections > installed.txt` and keep that file `installed.txt` somewhere safe (i.e. *not* on the robot)
+1. plug in a USB boot device with Ubuntu 12.04LTS 64bit
+1. reboot the machine, enter the BIOS by pressing F2 when prompted
+1. in the BIOS change the boot order to boot from USB Flash (this is a good moment to also deactivate USB 3.0 in the BIOS, see [USB issues](#solving-usb-issues)
+ 
+
+***
+
+***
+
+The following is rather outdated and superseded by https://github.com/strands-project/strands_systems/blob/master/README.md
+
+### Hardware Setup
 
 * connect a USB hub by opening the read cover and put the cover in the cutout.
 * connect a USB keyboard
@@ -6,7 +29,7 @@
 * read the [official documentation](https://github.com/strands-project/scitos/tree/master/doc)
 
 
-## Software Setup
+### Software Setup
 * execute the follwoing steps to install ROS:
 
         ubuntu_codename=$(lsb_release -cs)
@@ -22,7 +45,7 @@
         rosdep update
         echo "[ -f /opt/ros/groovy/setup.bash ] && source /opt/ros/groovy/setup.bash" >> ${workspace}/.bashrc
 
-### ROS Drivers
+#### ROS Drivers
 Early ROS drivers available: https://github.com/cburbridge/scitos_mira
 Check out repository on the robot, catkin_make in scitos_mira, then
 ```
@@ -33,7 +56,7 @@ rosrun scitos_driver scitos_node -c scitos_mira/scitos_driver/resources/SCITOSDr
 Odometry is published /odom, /cmd_vel drives robot. The code is ready to extend if no official MetrLabs nodes are provided.
 
 
-### Asus Xtion setup
+#### Asus Xtion setup
 
 1) First install the ros openni camera wrapper:
 ```
