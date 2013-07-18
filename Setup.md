@@ -25,8 +25,18 @@ Here's what we did on Linda@UOL:
 1. create whatever user you like, the will be overwritten later on anyway.
 1. install, and after reboot login, as the new user.
 1. you should see `/opt/oldsystem`, 
-    1.**be careful with this step! Check what you are doing!** copy the old user authentication, e.g. `sudo cp -a  /opt/oldsystem/etc/passwd /opt/oldsystem/etc/group /opt/oldsystem/etc/shadow /etc`
-
+    1. **be careful with this step! Check what you are doing!** copy the old user authentication, e.g. `sudo cp -a  /opt/oldsystem/etc/passwd /opt/oldsystem/etc/group /opt/oldsystem/etc/shadow /etc`
+    1. you may want to copy other files, like the `/opt/SCITOS` dir and the license files
+    1. Later on, you can copy other files from here, to.
+1. reboot and login as one of the original users you had previously.
+1. install synaptic `sudo apt-get install synaptic`
+1. run `sudo synaptic` and select "load markings" from the `installed.txt` you saved earlier.
+1. Read the MIRA install documents and follow the instructions to configure and install 
+    1. CAN bus
+    1. touch calibration
+    1. MIRA 
+    1. and then MIRA-commercial (we only need SCITOS from the MIRA-commercial package, it will install other things needed)
+1. now follow the instructions in https://github.com/strands-project/strands_systems/blob/master/README.md to install the rest of the STRANDS system
 
 
 ***
