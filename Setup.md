@@ -4,7 +4,7 @@
 * In the setup deployed by MetraLabs, the ASUS Xtion is connected to the same USB bus as the CAN bus, it seems. That caused bandwidth problems (at least for Linda@UOL). The solution was two-fold
   * reinstall with 64bit version (see [[Setup#installing-64bit]])
   * plug the ASUS into a USB 3.0 socket (blue one), but first disable USB 3.0 support in BIOS. By this, that port is a USB 2.0 port but on its own bus, making both Kinect and CAN bus co-exist peacefully.
-
+* If you experience issues with any USB devices, either reboot or reset the bus using the tool provided [here](https://github.com/strands-project/strands_utils/tree/master/usbreset)
 ## installing 64bit
 Here's what we did on Linda@UOL:
 
