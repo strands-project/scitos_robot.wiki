@@ -1,5 +1,10 @@
 ## Solving USB issues
 
+### USB troubles on Linda (UOL)
+**UPDATE 19/07/2013** We (UOL) have *not* been able to resolve all the issues with the Asus Xtion with USB id `1s27:0601` that is mounted on the robot. OpenNI dies in many different ways (we have seen transmission just stopping, kernel panics, and just USB not being able to detect the device anymore) with that device as soon as we started transmitting through several topics. Just depth or just rgb is all fine. But as soon as we try to stream data in parallel it dies. This only happens on the robot. Our desktop machines work nicely with that type of device. We also have tried different USB ports and hubs. No avail. So, finally, we swapped the original Asus for one with id `1s27:0600` which doesn't require the BULK transport (see item below) and works much more reliably on our robot.
+
+
+### Some general things we tried (UOL)
 * the ASUS Xtion version with USB id `1s27:0601` will not be recongised out of the box. Check out [here](https://github.com/strands-project/vision#troubleshooting) or [here](http://answers.ros.org/question/61211/problem-with-xtion-pro-live-and-openni_camera/) for the correct solution.
 * In the setup deployed by MetraLabs, the ASUS Xtion is connected to the same USB bus as the CAN bus, it seems. That caused bandwidth problems (at least for Linda@UOL). The solution was two-fold
   * reinstall with 64bit version (see [[Setup#installing-64bit]])
