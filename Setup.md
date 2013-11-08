@@ -98,3 +98,23 @@ sudo apt-gei install ros-groovy-openni-launch
 
 3) Plug in the device and test that it works by following the instructions in:
 http://www.ros.org/wiki/openni_launch
+
+#### Custom Xtion setup (based on Openni 2.2)
+
+1) Run the following in the root of the scitos_robot package (this will checkout the Openni repository):
+```
+git submodule init
+git submodule update
+```
+
+2) Install some dependencies:
+```
+sudo apt-get install default-jdk
+sudo apt-get install libudev-dev
+```
+
+3) Compile:
+```
+catkin_make
+```
+You may have to run this twice as on some systems catkin isn't able to link properly to the compiled Openni library. 
